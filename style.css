@@ -1,0 +1,915 @@
+/* =========================================
+   CANDY CALCULATOR - HORIZON TECHX
+   Palette: mauve + gray only
+   Themes: light + dark (toggle button, saved in the browser)
+
+   TO RECOLOR: --h = mauve hue, --h2 = "=" key hue, --g = gray tint hue.
+   Presets:
+     Mauve (default)  --h: 280;  --h2: 285;  --g: 270;
+     Dusty plum       --h: 300;  --h2: 305;  --g: 295;
+     Soft violet      --h: 265;  --h2: 262;  --g: 255;
+     Rosy mauve       --h: 320;  --h2: 325;  --g: 310;
+========================================= */
+
+/* 1. Variables - light theme (base) */
+
+:root {
+  color-scheme: light;
+
+  --h: 280;   /* mauve */
+  --h2: 285;  /* "=" key: a deeper mauve */
+  --g: 270;   /* gray, with a hint of mauve */
+
+  /* Page + card */
+  --bg-1: hsl(var(--h) 45% 96%);
+  --bg-2: hsl(var(--g) 12% 92%);
+  --bg-3: hsl(var(--h) 28% 90%);
+  --blob-a: hsl(var(--h) 50% 72% / 0.55);
+  --blob-b: hsl(var(--g) 10% 65% / 0.5);
+
+  --card: rgba(255, 255, 255, 0.6);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --card-hi: rgba(255, 255, 255, 0.5);
+  --card-glow: hsl(var(--h) 50% 85% / 0.35);
+
+  --shadow: var(--g) 20% 40%;
+
+  /* Text */
+  --ink: hsl(var(--g) 20% 18%);
+  --ink-soft: hsl(var(--g) 8% 48%);
+  --title: hsl(var(--h) 40% 40%);
+  --title-shadow: rgba(255, 255, 255, 0.9);
+
+  /* Display */
+  --display: hsl(var(--g) 30% 98.5%);
+  --display-border: #fff;
+  --display-ring: hsl(var(--h) 30% 70% / 0.35);
+  --prev: hsl(var(--h) 35% 42%);
+
+  /* Number keys */
+  --key-top: #ffffff;
+  --key-bottom: hsl(var(--g) 12% 95%);
+  --key-hover-bottom: hsl(var(--g) 14% 90%);
+  --key-border: #fff;
+  --key-shelf: hsl(var(--g) 10% 80%);
+
+  /* Utility keys (gray) */
+  --util-top: hsl(var(--g) 8% 90%);
+  --util-bottom: hsl(var(--g) 8% 78%);
+  --util-hover-top: hsl(var(--g) 8% 93%);
+  --util-hover-bottom: hsl(var(--g) 8% 72%);
+  --util-text: hsl(var(--g) 12% 25%);
+  --util-shelf: hsl(var(--g) 8% 55%);
+
+  /* Operator keys (soft mauve) */
+  --main: hsl(var(--h) 38% 58%);
+  --main-light: hsl(var(--h) 45% 72%);
+  --main-deep: hsl(var(--h) 40% 40%);
+  --main-shelf: hsl(var(--h) 38% 34%);
+
+  /* Equals key (deep mauve) */
+  --accent: hsl(var(--h2) 62% 54%);
+  --accent-light: hsl(var(--h2) 72% 68%);
+  --accent-deep: hsl(var(--h2) 62% 44%);
+  --accent-shelf: hsl(var(--h2) 60% 28%);
+
+  --font: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 1b. Dark theme: same hues, moonlit surfaces */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-1: hsl(var(--g) 14% 8%);
+  --bg-2: hsl(var(--g) 10% 11%);
+  --bg-3: hsl(var(--h) 22% 14%);
+  --blob-a: hsl(var(--h) 55% 50% / 0.35);
+  --blob-b: hsl(var(--g) 8% 55% / 0.18);
+
+  --card: hsl(var(--g) 10% 17% / 0.62);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-hi: rgba(255, 255, 255, 0.08);
+  --card-glow: hsl(var(--h) 45% 60% / 0.1);
+
+  --shadow: var(--g) 30% 3%;
+
+  --ink: hsl(var(--g) 20% 95%);
+  --ink-soft: hsl(var(--g) 8% 70%);
+  --title: hsl(var(--h) 55% 82%);
+  --title-shadow: hsl(var(--h) 50% 45% / 0.45);
+
+  --display: hsl(var(--g) 14% 7%);
+  --display-border: rgba(255, 255, 255, 0.08);
+  --display-ring: hsl(var(--h) 40% 65% / 0.25);
+  --prev: hsl(var(--h) 55% 78%);
+
+  --key-top: hsl(var(--g) 8% 26%);
+  --key-bottom: hsl(var(--g) 8% 19%);
+  --key-hover-bottom: hsl(var(--g) 8% 24%);
+  --key-border: rgba(255, 255, 255, 0.12);
+  --key-shelf: hsl(var(--g) 12% 8%);
+
+  --util-top: hsl(var(--g) 5% 40%);
+  --util-bottom: hsl(var(--g) 5% 30%);
+  --util-hover-top: hsl(var(--g) 5% 46%);
+  --util-hover-bottom: hsl(var(--g) 5% 35%);
+  --util-text: hsl(var(--g) 8% 94%);
+  --util-shelf: hsl(var(--g) 8% 12%);
+
+  --main-shelf: hsl(var(--h) 40% 24%);
+  --accent-shelf: hsl(var(--h2) 55% 24%);
+}
+
+/* 2. Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+
+  font-family: var(--font);
+  color: var(--ink);
+
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+  background-attachment: fixed;
+
+  overflow-x: hidden;
+}
+
+/* Floating soft color bubbles behind the card */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, var(--blob-a), transparent 70%);
+  animation: floatA 14s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 460px;
+  height: 460px;
+  bottom: -150px;
+  right: -120px;
+  background: radial-gradient(circle, var(--blob-b), transparent 70%);
+  animation: floatB 17s ease-in-out infinite alternate;
+}
+
+/* 3. Calculator Card */
+
+.calculator {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  padding: 24px 28px 30px;
+
+  border-radius: 40px;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+
+  box-shadow:
+    0 30px 70px hsl(var(--shadow) / 0.3),
+    0 8px 0 var(--card-hi) inset,
+    0 -6px 18px var(--card-glow) inset;
+
+  animation: cardPop 0.7s var(--bounce);
+}
+
+/* 5. Display: a soft sticker-like screen */
+
+.display {
+  position: relative;
+  min-height: 140px;
+  padding: 22px 24px 28px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+
+  background: var(--display);
+  border: 3px solid var(--display-border);
+  border-radius: 28px;
+
+  margin-bottom: 22px;
+
+  box-shadow:
+    0 0 0 2px var(--display-ring),
+    inset 0 4px 14px hsl(var(--shadow) / 0.18),
+    0 10px 24px hsl(var(--shadow) / 0.18);
+
+  overflow: hidden;
+}
+
+/* Candy stripe along the bottom edge */
+
+.display::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--main-light),
+    var(--main),
+    hsl(var(--g) 8% 72%),
+    var(--accent)
+  );
+  pointer-events: none;
+}
+
+.previous-operand {
+  min-height: 20px;
+  color: var(--prev);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+
+.current-operand {
+  max-width: 100%;
+  color: var(--ink);
+
+  font-size: clamp(34px, 9vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+/* 6. Buttons Grid */
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* General (number) button: glossy bubble */
+
+.buttons button {
+  position: relative;
+  height: 66px;
+
+  border: 2px solid var(--key-border);
+  border-radius: 999px;
+
+  background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 500;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow:
+    0 6px 0 var(--key-shelf),
+    0 12px 18px hsl(var(--shadow) / 0.22);
+
+  transition:
+    transform 0.25s var(--bounce),
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.buttons button:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: linear-gradient(180deg, var(--key-top), var(--key-hover-bottom));
+  box-shadow:
+    0 9px 0 var(--key-shelf),
+    0 16px 22px hsl(var(--shadow) / 0.3);
+}
+
+/* Press = squish down onto its "shelf" */
+
+.buttons button:active,
+.buttons button.is-pressed {
+  transform: translateY(5px) scale(0.97);
+  box-shadow:
+    0 1px 0 var(--key-shelf),
+    0 3px 6px hsl(var(--shadow) / 0.2);
+  transition-duration: 0.06s;
+}
+
+.buttons button:focus-visible {
+  outline: 3px solid var(--main-light);
+  outline-offset: 3px;
+}
+
+/* 7. Utility Buttons (AC, DEL, %): gray */
+
+.buttons .utility {
+  color: var(--util-text);
+  font-size: 17px;
+  font-weight: 600;
+
+  background: linear-gradient(180deg, var(--util-top), var(--util-bottom));
+  box-shadow:
+    0 6px 0 var(--util-shelf),
+    0 12px 18px hsl(var(--shadow) / 0.2);
+}
+
+.buttons .utility:hover {
+  background: linear-gradient(180deg, var(--util-hover-top), var(--util-hover-bottom));
+  box-shadow:
+    0 9px 0 var(--util-shelf),
+    0 16px 22px hsl(var(--shadow) / 0.28);
+}
+
+.buttons .utility:active,
+.buttons .utility.is-pressed {
+  box-shadow:
+    0 1px 0 var(--util-shelf),
+    0 3px 6px hsl(var(--shadow) / 0.2);
+}
+
+/* 8. Operator Buttons: main color */
+
+.buttons .operator {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px hsl(var(--h) 40% 22% / 0.4);
+
+  background: linear-gradient(180deg, var(--main-light), var(--main) 60%, hsl(var(--h) 38% 50%));
+
+  box-shadow:
+    0 6px 0 var(--main-shelf),
+    0 12px 18px hsl(var(--h) 38% 40% / 0.3);
+}
+
+.buttons .operator:hover {
+  background: linear-gradient(180deg, hsl(var(--h) 50% 78%), hsl(var(--h) 42% 64%) 60%, hsl(var(--h) 38% 55%));
+  box-shadow:
+    0 9px 0 var(--main-shelf),
+    0 16px 22px hsl(var(--h) 38% 40% / 0.4);
+}
+
+.buttons .operator:active,
+.buttons .operator.is-pressed {
+  box-shadow:
+    0 1px 0 var(--main-shelf),
+    0 3px 6px hsl(var(--h) 38% 40% / 0.3);
+}
+
+/* 9. Equals: the deep-mauve candy with a shine. The one that pops. */
+
+.buttons .equals {
+  color: #fff;
+  text-shadow: 0 2px 3px hsl(var(--h2) 60% 18% / 0.5);
+  font-size: 30px;
+  font-weight: 600;
+  overflow: hidden;
+
+  background: linear-gradient(180deg, var(--accent-light), var(--accent) 55%, var(--accent-deep));
+
+  box-shadow:
+    0 6px 0 var(--accent-shelf),
+    0 14px 26px hsl(var(--h2) 70% 48% / 0.45);
+
+  animation: candyWiggle 4s ease-in-out infinite;
+}
+
+/* Glossy highlight sweeping across the candy */
+
+.buttons .equals::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 40%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.buttons .equals:hover {
+  background: linear-gradient(180deg, hsl(var(--h2) 80% 76%), hsl(var(--h2) 66% 60%) 55%, hsl(var(--h2) 62% 50%));
+  box-shadow:
+    0 9px 0 var(--accent-shelf),
+    0 18px 32px hsl(var(--h2) 70% 48% / 0.55);
+}
+
+.buttons .equals:active,
+.buttons .equals.is-pressed {
+  animation: none;
+  box-shadow:
+    0 1px 0 var(--accent-shelf),
+    0 4px 8px hsl(var(--h2) 70% 48% / 0.4);
+}
+ 
+ 
+
+/* 11. Animation */
+
+@keyframes cardPop {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatA {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(90px, 70px) scale(1.15); }
+}
+
+@keyframes floatB {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-80px, -60px) scale(1.1); }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50%      { transform: scale(0.6) rotate(25deg); opacity: 0.55; }
+}
+
+@keyframes candyWiggle {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  91%           { transform: rotate(-4deg); }
+  94%           { transform: rotate(4deg); }
+  97%           { transform: rotate(-2deg); }
+}
+
+@keyframes shine {
+  0%, 60% { left: -60%; }
+  100%    { left: 130%; }
+}
+
+/* 12. Responsive Design */
+
+@media (max-width: 480px) {
+  body {
+    padding: 14px;
+  }
+
+  .calculator {
+    padding: 18px 16px 22px;
+    border-radius: 34px;
+  }
+
+  .display {
+    min-height: 112px;
+    padding: 16px 18px 22px;
+  }
+
+  .buttons {
+    gap: 10px;
+  }
+
+  .buttons button {
+    height: 60px;
+    font-size: 20px;
+  }
+}
+
+/* 13. Small Screens */
+
+@media (max-width: 350px) {
+  .calculator {
+    padding: 16px 10px;
+  }
+
+  .buttons {
+    gap: 8px;
+  }
+
+  .buttons button {
+    height: 52px;
+    font-size: 17px;
+  }
+}
+
+/* 14. Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================
+   15. Toolbar + icon buttons
+========================================= */
+
+:root {
+  --pad: 24px;
+  --tb: 40px;
+  --panel: hsl(var(--g) 30% 97% / 0.95);
+}
+
+:root[data-theme="dark"] {
+  --panel: hsl(var(--g) 10% 13% / 0.95);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.toolbar-group {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  flex: none;
+  width: var(--tb);
+  height: var(--tb);
+  display: grid;
+  place-items: center;
+
+  border: 2px solid var(--key-border);
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+  color: var(--title);
+  font-family: inherit;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow:
+    0 3px 0 var(--key-shelf),
+    0 6px 12px hsl(var(--shadow) / 0.25);
+
+  transition: transform 0.25s var(--bounce), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+
+.icon-btn:active {
+  transform: translateY(2px) scale(0.95);
+  box-shadow: 0 1px 0 var(--key-shelf);
+}
+
+.icon-btn:focus-visible {
+  outline: 3px solid var(--main-light);
+  outline-offset: 3px;
+}
+
+/* History button is "lit" while the panel is open */
+.icon-btn[aria-expanded="true"] {
+  background: linear-gradient(180deg, var(--main-light), var(--main));
+  color: #fff;
+}
+
+.icon-btn--sm {
+  width: 34px;
+  height: 34px;
+}
+
+/* Icon swaps */
+.icon-sun { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+
+.icon-sound-off { display: none; }
+.is-muted .icon-sound-on { display: none; }
+.is-muted .icon-sound-off { display: block; }
+
+/* =========================================
+   16. Active operator: stays lit until another is chosen
+========================================= */
+
+.buttons .operator.is-active,
+.buttons .operator.is-active:hover {
+  color: var(--main-deep);
+  text-shadow: none;
+  background: linear-gradient(180deg, #ffffff, hsl(var(--h) 45% 94%));
+  border-color: hsl(var(--h) 45% 78%);
+  box-shadow:
+    0 6px 0 hsl(var(--h) 38% 70%),
+    0 0 0 4px hsl(var(--h) 60% 70% / 0.55),
+    0 0 30px 6px hsl(var(--h) 60% 68% / 0.65);
+  animation: opGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes opGlow {
+  0%, 100% {
+    box-shadow:
+      0 6px 0 hsl(var(--h) 38% 70%),
+      0 0 0 4px hsl(var(--h) 60% 70% / 0.45),
+      0 0 22px 3px hsl(var(--h) 60% 68% / 0.5);
+  }
+  50% {
+    box-shadow:
+      0 6px 0 hsl(var(--h) 38% 70%),
+      0 0 0 5px hsl(var(--h) 60% 72% / 0.7),
+      0 0 38px 10px hsl(var(--h) 60% 68% / 0.8);
+  }
+}
+
+/* =========================================
+   17. History panel
+========================================= */
+
+.history-panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--pad) + var(--tb) + 12px);
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px 16px;
+
+  background: var(--panel);
+  border: 2px solid var(--card-border);
+  border-radius: 28px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px hsl(var(--shadow) / 0.35);
+
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--bounce),
+    visibility 0s linear 0.35s;
+}
+
+.history-panel.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.history-head h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--title);
+}
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-btn {
+  padding: 7px 14px;
+  border: 2px solid var(--key-border);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--key-shelf);
+  transition: transform 0.2s var(--bounce), box-shadow 0.2s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-2px);
+}
+
+.pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--key-shelf);
+}
+
+.pill-btn:focus-visible {
+  outline: 3px solid var(--main-light);
+  outline-offset: 3px;
+}
+
+.history-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.history-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 12px 16px;
+
+  background: var(--display);
+  border: 2px solid var(--display-border);
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--display-ring);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+
+  transition: transform 0.2s var(--bounce), box-shadow 0.2s ease;
+}
+
+.history-item:hover {
+  transform: translateX(-3px);
+  box-shadow: 0 0 0 2px var(--main-light);
+}
+
+.history-item:active {
+  transform: scale(0.98);
+}
+
+.history-item:focus-visible {
+  outline: 3px solid var(--main-light);
+  outline-offset: 2px;
+}
+
+.history-expr {
+  font-size: 14px;
+  color: var(--prev);
+  opacity: 0.85;
+}
+
+.history-result {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.history-empty {
+  margin: auto;
+  padding: 0 12px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.history-panel.has-items .history-empty,
+.history-panel:not(.has-items) .history-list,
+.history-panel:not(.has-items) #history-clear {
+  display: none;
+}
+
+/* Error message on the display */
+.current-operand.is-error {
+  font-size: clamp(20px, 6vw, 26px);
+  color: var(--title);
+}
+
+@media (max-width: 480px) {
+  :root { --pad: 18px; --tb: 36px; }
+  .history-panel { left: 10px; right: 10px; bottom: 10px; }
+}
+
+@media (max-width: 350px) {
+  :root { --pad: 16px; }
+}
+
+/* =========================================
+   18. Larger desktop / tablet layout
+   Scales with screen height so the calculator fills the space nicely
+========================================= */
+
+@media (min-width: 481px) {
+  :root {
+    --pad: 26px;
+    --tb: 42px;
+  }
+
+  .calculator {
+    max-width: 440px;
+    padding: 26px 30px 32px;
+    border-radius: 42px;
+  }
+
+  .toolbar {
+    margin-bottom: 20px;
+  }
+
+  .toolbar-group {
+    gap: 12px;
+  }
+
+  .icon-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .display {
+    min-height: clamp(136px, 19vh, 180px);
+    padding: 22px 26px 30px;
+    margin-bottom: 22px;
+    border-radius: 30px;
+  }
+
+  .previous-operand {
+    font-size: 17px;
+    min-height: 22px;
+  }
+
+  .current-operand {
+    font-size: clamp(40px, 5.8vh, 56px);
+  }
+
+  .buttons {
+    gap: 14px;
+  }
+
+  .buttons button {
+    height: clamp(62px, 8.6vh, 78px);
+    font-size: 24px;
+  }
+
+  .buttons .utility {
+    font-size: 18px;
+  }
+
+  .buttons .operator {
+    font-size: 29px;
+  }
+
+  .buttons .equals {
+    font-size: 33px;
+  }
+}
+
+/* Short laptop screens: keep everything visible without scrolling */
+@media (min-width: 481px) and (max-height: 760px) {
+  body { padding: 14px; }
+  .calculator { padding: 22px 28px 28px; }
+  .display { min-height: 120px; margin-bottom: 20px; }
+  .buttons { gap: 12px; }
+  .buttons button { height: 58px; }
+}
